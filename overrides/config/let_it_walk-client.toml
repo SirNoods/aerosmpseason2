@@ -1,0 +1,6 @@
+#Remembers the walk key held when leaving the pilot controls.
+rememberWalkKeys = true
+#Cords swing and sag as ropes. Off: they just hang still in a curve.
+cordPhysics = true
+#Mutes the allay inside an Allay Vessel.
+muteVesselAllay = false

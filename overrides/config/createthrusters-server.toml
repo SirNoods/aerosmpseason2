@@ -28,10 +28,6 @@
 	# Default: 64
 	# Range: 1 ~ 64
 	physicsGantryBeltWheelMaxDistance = 64
-	#How many ticks a virtual orientation source remains active without an update
-	# Default: 40
-	# Range: 1 ~ 1200
-	virtualOrientationSourceTimeoutTicks = 40
 
 	#Server-owned content availability. Clients use these values while connected.
 	[server.features]
@@ -129,8 +125,20 @@
 			ratchet_cogwheel = true
 			#Allow large ratchet cogwheel on this server. Existing content is not removed automatically.
 			large_ratchet_cogwheel = true
-			#Allow diagnostic tablet on this server. Existing content is not removed automatically.
-			diagnostic_tablet = false
+			#Allow world hologram projector on this server. Existing content is not removed automatically.
+			world_hologram_projector = true
+			#Allow celebration thruster on this server. Existing content is not removed automatically.
+			celebration_thruster = true
+			#Allow creative advanced contraption controller on this server. Existing content is not removed automatically.
+			creative_advanced_contraption_controller = true
+			#Allow compute module on this server. Existing content is not removed automatically.
+			compute_module = true
+			#Allow Smart Tablet on this server. Existing content is not removed automatically.
+			smart_tablet = true
+			#Allow speaker on this server. Existing content is not removed automatically.
+			speaker = true
+			#Allow blackstone pipe on this server. Existing content is not removed automatically.
+			blackstone_pipe = true
 
 		[server.features.items]
 			#Allow blackstone alloy on this server. Existing content is not removed automatically.
@@ -213,6 +221,20 @@
 			music_disc_unplug_the_earth = true
 			#Allow pilot cap on this server. Existing content is not removed automatically.
 			pilot_cap = true
+			#Allow thruster dye on this server. Existing content is not removed automatically.
+			thruster_dye = true
+			#Allow music disc alveoli alveolar on this server. Existing content is not removed automatically.
+			music_disc_alveoli_alveolar = true
+			#Allow music disc dregs daggers on this server. Existing content is not removed automatically.
+			music_disc_dregs_daggers = true
+			#Allow music disc 2232 on this server. Existing content is not removed automatically.
+			music_disc_2232 = true
+			#Allow CPU Upgrades on this server. Existing content is not removed automatically.
+			cpu_upgrades = true
+			#Allow RAM Upgrades on this server. Existing content is not removed automatically.
+			ram_upgrades = true
+			#Allow Minidisks on this server. Existing content is not removed automatically.
+			minidisks = true
 
 		[server.features.entities]
 			#Allow launched claw on this server. Existing content is not removed automatically.
@@ -231,7 +253,239 @@
 		#Incomplete: enable SCM Plane vehicles. Disabled by default. Rudder steering remains available for airships.
 		enableScmPlane = false
 
-	#Advanced Contraption Controller chat delivery
+	#Advanced Contraption Controller settings
 	[server.advanced_controller]
 		#Allow Send Chat Message nodes to broadcast nearby: the same sub-level, or a centered 3x3 chunk area in the main world. Private messages remain available when disabled. The legacy config key is retained so existing opt-outs keep working.
 		allowGlobalChatBroadcast = true
+		#Experimental: share one draft and live collaborator cursors between players editing the same ACC. Apply remains manual.
+		accMultiplayerEditing = false
+		#Experimental diagnostic feature. Not intended to be enabled. Collects graph and node timings only while a profiler sidebar is open; measurements add overhead while active.
+		nodeGraphProfiler = false
+		#Allow Command nodes to execute and new Command nodes to be created. Disabled nodes remain saved but do not execute or appear in node libraries.
+		enableCommandNodes = true
+
+	#RCS Thruster kinetic load
+	[server.rcs_thruster]
+		#Maximum SU per nozzle at full throttle and 256 RPM. Each nozzle scales independently with throttle and absolute shaft speed, up to this maximum. Self-powered RCS thrusters do not consume shaft stress.
+		# Default: 32.0
+		# Range: 0.0 ~ 1000000.0
+		maxSuPerNozzle = 32.0
+
+	#Compute module and cluster operating rules
+	[server.compute_module]
+		#Gameplay cost multiplier for cached graph, Lua and SCM work after baseline balancing. Simple graphs fit the built-in CPU; normal upgrades add capacity; overclocking is an optional boost. Does not scale cooling, FE tariffs or RAM/SSD capacity.
+		# Default: 24.0
+		# Range: 0.01 ~ 1000.0
+		simulatedWorkMultiplier = 24.0
+		#Require enough CPU capacity for ACC workloads.
+		requiresCpu = true
+		#Require enough installed RAM for ACC graphs.
+		requiresRam = true
+		#Require enough fixed SSD capacity to save ACC graphs.
+		requiresSsd = true
+		#Enable FE-powered module overclocking, cooling and thermal shutdown.
+		moduleOverclocking = true
+		#FE consumed per normalized CPU load quantum each server tick. One fully used cluster represents one reference CPU, regardless of installed clock speeds.
+		# Default: 10
+		# Range: 0 ~ 1000000
+		fePerLoadQuantum = 10
+		#Normalized reference CPU work in microseconds per energy quantum.
+		# Default: 5.0
+		# Range: 0.001 ~ 1000000.0
+		loadQuantumMicros = 5.0
+		#Multiplier for installed CPU and RAM capacity while fully powered and below thermal shutdown. SSD capacity is unchanged.
+		# Default: 1.25
+		# Range: 1.0 ~ 16.0
+		overclockMultiplier = 1.25
+		#Base operating watts per physical Tier 1 CPU, shared by FE and 240 V Power Grid inputs. Cores are not billed as additional CPUs.
+		# Default: 70.0
+		# Range: 0.0 ~ 1000000.0
+		tier1CpuWatts = 70.0
+		#Base operating watts per physical Tier 2 CPU.
+		# Default: 140.0
+		# Range: 0.0 ~ 1000000.0
+		tier2CpuWatts = 140.0
+		#Base operating watts per physical Tier 3 CPU.
+		# Default: 240.0
+		# Range: 0.0 ~ 1000000.0
+		tier3CpuWatts = 240.0
+		#FE per watt per tick when Power Grid is absent. When installed, the smart-battery Power Grid conversion config is used for both inputs.
+		# Default: 10.0
+		# Range: 1.0E-6 ~ 1000000.0
+		fePerWatt = 10.0
+		#Additional FE/t once per cluster at its configured CPU overclock limit. Scales quadratically with executed utilization, and is converted to equivalent watts for Power Grid. No heat contribution and no draw during thermal shutdown.
+		# Default: 20000
+		# Range: 0 ~ 1000000000
+		loadFeAtOverclockLimit = 20000
+		#Base heat from executed simulated work, limited per physical CPU upgrade before bounded utilization amplification. RAM and SSD usage generate no heat.
+		# Default: 0.1
+		# Range: 0.0 ~ 10.0
+		heatPerFullLoad = 0.1
+		#CPU heat multiplier at and below heatWarmupStartTemperature. Independent of boiler output thresholds.
+		# Default: 4.0
+		# Range: 1.0 ~ 10.0
+		warmupHeatMultiplier = 4.0
+		#CPU heat multiplier at and above heatWarmupEndTemperature. Independent of boiler output thresholds, FE tariffs and idle temperature.
+		# Default: 2.5
+		# Range: 1.0 ~ 10.0
+		sustainedHeatMultiplier = 2.5
+		#Start of the CPU heat warm-up curve. Boiler steam settings never affect this temperature.
+		# Default: 40.0
+		# Range: 20.0 ~ 1000.0
+		heatWarmupStartTemperature = 40.0
+		#End of the CPU heat warm-up curve. Uses the original 75 C thermal reference, independently of boiler heated output.
+		# Default: 75.0
+		# Range: 20.01 ~ 1000.0
+		heatWarmupEndTemperature = 75.0
+		#Base passive cooling coefficient: multiplied by 60 thermal units/t and the nonlinear temperature/saturation factor.
+		# Default: 5.0E-4
+		# Range: 0.0 ~ 0.1
+		passiveCooling = 5.0E-4
+		#Exponential cluster utilization amplification applied on top of simulated work. At 100% usage the multiplier is 2; 0 disables amplification while keeping heat proportional to simulated work.
+		# Default: 3.0
+		# Range: 0.0 ~ 10.0
+		heatExponent = 3.0
+		#OC demand per upgrade: scalar for small idle FE maintenance per installed CPU, RAM and SSD, using fePerLoadQuantum FE/t as the Tier 1 baseline. The temperature surcharge is charged once per cluster.
+		# Default: 1.0
+		# Range: 0.0 ~ 100.0
+		ocDemandPerUpgrade = 1.0
+		#OC heat demand per CPU: scalar applied to simulated CPU work after distribution across CPUs. CPU count is not multiplied into the work again. RAM and SSD never add heat.
+		# Default: 1.0
+		# Range: 0.0 ~ 100.0
+		ocHeatDemandPerCpu = 1.0
+		#Tier 2 demand multiplier for upgrade FE maintenance and CPU energy usage. Tier 1 uses 1.0. Default 1.1 makes Tier 2 ten percent less efficient.
+		# Default: 1.1
+		# Range: 1.0 ~ 10.0
+		ocTier2DemandMultiplier = 1.1
+		#Tier 3 demand multiplier for CPU, RAM and SSD FE maintenance and CPU energy usage. Default 1.15 makes Tier 3 fifteen percent less efficient than Tier 1. RAM and SSD add no heat.
+		# Default: 1.15
+		# Range: 1.0 ~ 10.0
+		ocTier3DemandMultiplier = 1.15
+		#Tier 2 CPU heat multiplier, independent of FE demand. Default adds 2.5 percent heat over Tier 1.
+		# Default: 1.025
+		# Range: 1.0 ~ 10.0
+		ocTier2HeatMultiplier = 1.025
+		#Tier 3 CPU heat multiplier, independent of FE demand. Default adds 5 percent heat over Tier 1.
+		# Default: 1.05
+		# Range: 1.0 ~ 10.0
+		ocTier3HeatMultiplier = 1.05
+		#Extra FE/t for the entire cluster at temperatureFeReferenceTemperature. Charged once, independent of upgrade count, and scaled linearly from 20 C. Separate from CPU usage and small per-upgrade idle maintenance.
+		# Default: 9500
+		# Range: 0 ~ 1000000000
+		temperatureFeAtSeething = 9500
+		#Reference temperature for the thermal FE surcharge. Independent of boiler steam thresholds, so adjusting steam output cannot change the cluster power requirement.
+		# Default: 90.0
+		# Range: 20.01 ~ 1000.0
+		temperatureFeReferenceTemperature = 90.0
+
+		#Cooling performance multipliers. Zero disables the respective contribution; geometry, flow and RPM still scale it.
+		[server.compute_module.cooling]
+			#Cooling strength of each blowing fan, scaled by its RPM.
+			# Default: 1.0
+			# Range: 0.0 ~ 100.0
+			fanMultiplier = 1.0
+			#Cooling per mB/t actually pumped into module coolant buffers.
+			# Default: 1.0
+			# Range: 0.0 ~ 100.0
+			waterFlowMultiplier = 1.0
+			#Heat dissipation from exposed copper surfaces.
+			# Default: 1.0
+			# Range: 0.0 ~ 100.0
+			copperMultiplier = 1.0
+			#Heat dissipation from tank surfaces, including the bonus from stored water.
+			# Default: 1.0
+			# Range: 0.0 ~ 100.0
+			tankMultiplier = 1.0
+			#Additional boiler heat extraction from water supply and seething steam.
+			# Default: 1.0
+			# Range: 0.0 ~ 100.0
+			boilerMultiplier = 1.0
+			#Heat capacity added by copper, tanks, boilers and stored water, with diminishing returns for large radiators. Higher values slow heating and cooling.
+			# Default: 1.0
+			# Range: 0.0 ~ 100.0
+			thermalMassMultiplier = 1.0
+			#Heat transfer through each contact between modules and their connected radiator.
+			# Default: 1.0
+			# Range: 0.0 ~ 100.0
+			thermalInterfaceMultiplier = 1.0
+			#Unsaturated heat moved per tick by one blowing fan at 64 RPM, before its multiplier and RPM scaling.
+			# Default: 0.21
+			# Range: 0.0 ~ 10000.0
+			fanBaseCoolingPerTick = 0.21
+			#Unsaturated heat moved per tick for each mB/t delivered into a module coolant buffer.
+			# Default: 0.06
+			# Range: 0.0 ~ 10000.0
+			waterBaseCoolingPerMilliBucket = 0.06
+			#Unsaturated heat moved per tick per exposed copper face.
+			# Default: 0.0156
+			# Range: 0.0 ~ 10000.0
+			copperBaseCoolingPerFace = 0.0156
+			#Unsaturated heat moved per tick per exposed dry tank face. Water filling increases this up to twice the base.
+			# Default: 0.009
+			# Range: 0.0 ~ 10000.0
+			tankBaseCoolingPerFace = 0.009
+			#Base extra heat transfer per boiler steam face; also scales boiler body and water-flow extraction.
+			# Default: 0.018
+			# Range: 0.0 ~ 10000.0
+			boilerBaseCoolingPerTick = 0.018
+			#Unsaturated heat transfer per module/copper contact face per tick. Tank contacts use 75% of this base.
+			# Default: 0.48
+			# Range: 0.0 ~ 10000.0
+			timBaseCoolingPerFace = 0.48
+			#Degrees C where exponential TIM saturation begins reducing cooling effectiveness.
+			# Default: 40.0
+			# Range: 20.0 ~ 1000.0
+			saturationStartTemperature = 40.0
+			#Temperature rise above saturation start used to scale exponential decay. Larger ranges saturate more slowly.
+			# Default: 60.0
+			# Range: 0.01 ~ 1000.0
+			saturationTemperatureRange = 60.0
+			#TIM saturation decay strength. Higher values lose TIM efficiency faster down to minimumTimEfficiency; zero disables saturation. Temperature difference still drives heat transfer.
+			# Default: 1.5
+			# Range: 0.0 ~ 10.0
+			saturationExponent = 1.5
+			#Minimum fraction of TIM transfer efficiency retained after saturation. Prevents hot clusters losing all cooling; 0 restores unbounded decay.
+			# Default: 0.35
+			# Range: 0.0 ~ 1.0
+			minimumTimEfficiency = 0.35
+			#Maximum temperature-difference boost before TIM saturation. Transfer approaches this limit gradually so rising temperature cannot multiply cooling without bound. Default 10 preserves useful hot cooling while allowing heavy CPU work to heat a boiler. 0 restores the previous linear temperature boost.
+			# Default: 10.0
+			# Range: 0.0 ~ 100.0
+			temperatureBoostLimit = 10.0
+			#Start of the boiler radiator heat-transfer curve. Independent of steam output thresholds.
+			# Default: 40.0
+			# Range: 20.01 ~ 1000.0
+			boilerTransferStartTemperature = 40.0
+			#Full reference transfer temperature for boiler radiator cooling. Preserves the original 90 C thermal reference independently of boiler seething output.
+			# Default: 90.0
+			# Range: 20.01 ~ 1000.0
+			boilerTransferReferenceTemperature = 90.0
+
+		#Boiler heat curve in degrees C. Full heated output is raised to at least the start temperature; seething is raised to at least full heated output.
+		[server.compute_module.boiler]
+			#Tracks migration of the previous default boiler thresholds to 45/75 C. Custom threshold pairs are preserved.
+			# Default: 0
+			# Range: 0 ~ 2
+			defaultsVersion = 2
+			#Start providing one total heat bar across the boiler's module contacts.
+			# Default: 40.0
+			# Range: 20.01 ~ 1000.0
+			startTemperature = 40.0
+			#Reach the output of ordinary heated blaze burners across the available module contacts, capped by boiler size.
+			# Default: 45.0
+			# Range: 20.01 ~ 1000.0
+			heatedTemperature = 45.0
+			#Reach seething burner output. Affects steam output only; cluster heat, cooling and power curves have separate settings.
+			# Default: 75.0
+			# Range: 20.01 ~ 1000.0
+			seethingTemperature = 75.0
+
+	#World Hologram Projector
+	[server.world_hologram_projector]
+		#Obfuscate Ores: replace ores below each column's surface with stone or deepslate before sending hologram data to clients.
+		obfuscateOres = true
+
+	#Thruster multiblock settings
+	[server.thrusters]
+		#[EXPERIMENTAL] Allow matching thrusters to form filled multiblocks up to 3x3x3 with shared controls and resources. Disabled groups return to individual thrusters. Plume merging remains enabled independently.
+		multiblockEnabled = false

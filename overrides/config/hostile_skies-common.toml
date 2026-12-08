@@ -6,10 +6,28 @@
 	enableShipCapture = true
 	#Broadcast raid debug messages in chat
 	debugChatMessages = false
-	#Minutes the raid will patrol for until they get bored and leave.
+	#Minutes the raid will patrol for until they depart. This timer pauses while a player is aboard.
 	# Default: 14
 	# Range: 1 ~ 60
 	patrolTimeMinutes = 14
+	#How many seconds the raid will continue without a player nearby* before ending early,
+	#in order to save server resources.
+	#
+	#(set to max to effectively disable)
+	#
+	#*Nearby: Within the server's simulation distance of the ship
+	#
+	# Default: 180
+	# Range: 5 ~ 3600
+	abandonTimeSeconds = 180
+	#Minutes a ship will wait for a dead player to return before it departs.
+	#Their dropped items won't despawn while the ship waits, but will leave with it.
+	#
+	#Overrides Patrol time and Abandon time.
+	#
+	# Default: 10
+	# Range: 1 ~ 60
+	mercyTimeoutMinutes = 10
 
 #.
 #Controls when and how often raids spawn.

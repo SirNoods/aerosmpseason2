@@ -1,0 +1,3 @@
+[overlay]
+	#Show cursor-following help in overlay interaction and edit screens.
+	showCursorHints = true

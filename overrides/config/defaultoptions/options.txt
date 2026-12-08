@@ -50,7 +50,7 @@ highContrast:false
 narratorHotkey:true
 resourcePacks:["vanilla","fabric","mod_resources","moonlight:merged_pack","file/EvilAirFixer.zip","file/Create Style Interface 1.21 - v0.3.zip","file/Create LootR Chest.zip","file/CreateSophBackpacks.zip","file/CreateSophiStorage.zip","file/create-trash-cans-1.2.zip","file/ccc.zip","mod/simplylight:optional_fullblock_ctm","file/JustExpressions_v1.2.1.zip","file/Create FTB Quests 1.0.zip"]
 incompatibleResourcePacks:["file/ccc.zip","file/Create FTB Quests 1.0.zip"]
-lastServer:pulsara.alienhost.me:25607
+lastServer:
 lang:en_us
 chatVisibility:0
 chatOpacity:1.0

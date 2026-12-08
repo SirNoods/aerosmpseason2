@@ -1,3 +1,16 @@
 #Walkers standing on Jet Feet can fly (G). Off: no flight, but the jets still throw the charged jump
 #three times as high.
 jetFlight = true
+#The highest gear walkers may walk in (1 - 5). Lower it to keep walkers slower on a server.
+# Default: 5
+# Range: 1 ~ 5
+maxGear = 5
+#Walkers whose core is a Connector Block walk only on an allay's power: an Allay Vessel with an allay in it on board.
+#Off: they walk without.
+allayPower = true
+#Static legs when parked: a parked walker, let all the way down, freezes its legs and stands on its feet
+#as one body. Off: parked, it only lowers its suspension.
+staticParkedLegs = false
+#Limbs swing under their own weight as the hull is moved about (shaken in the air, pushed).
+#Off: they hold their pose stiffly.
+limbInertia = true

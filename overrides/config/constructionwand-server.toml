@@ -193,6 +193,9 @@
 	# Default: 100
 	# Range: > 0
 	EnergyPerBlock = 100
+	#Items dropped by the blocks the Destruction core breaks go to the inventory (or to an active Void Sack).
+	#When false the blocks are destroyed without dropping anything. Creative players never get the drops.
+	DestructionGivesDrops = true
 
 [tileentity]
 	#White/Blacklist for Tile Entities. Allow/Prevent blocks with TEs from being placed by wand.

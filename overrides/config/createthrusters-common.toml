@@ -79,6 +79,12 @@
 		gearboxMaxStaticAngleDeg = 90.0
 		#Invert gearbox gyro-derived face angles and redstone outputs when the gearbox is powered
 		gearboxReverseWithRedstone = true
+		#Allow Smart Gearboxes to generate SU in servo mode. False disables all servo SU output; bearings can still follow servo angles without SU.
+		enablePerpetualEngine = true
+		#Constant SU provided per Smart Gearbox face while its target consistently loops between two angles.
+		# Default: 32768
+		# Range: > 0
+		perpetualEngineSuOutput = 32768
 
 	#Scissor Piston extension limits
 	[common.scissor_piston]
@@ -174,20 +180,18 @@
 
 	#Advanced Contraption Controller graph limits
 	[common.advanced_controller]
-		#Maximum number of nodes allowed across an Advanced Contraption Controller graph and its functions
+		#Maximum number of nodes allowed across an Advanced Contraption Controller graph and its functions. Ignored while Requires RAM is enabled; the RAM budget limits nodes instead.
 		# Default: 512
 		# Range: 32 ~ 4096
 		maxNodes = 512
-		#Enable experimental inverse-kinematics locomotion in the Advanced Contraption Controller
-		enableIk = false
+		#Render an automatic, non-interactive ACC Display Slab on exposed Compute Modules. Shows installed cluster hardware usage; placing a block above hides it without affecting placement.
+		computeModuleTopBlockDisplay = true
 
 	#App Ownership and persistance
 	[common.diagnostic_tablet]
 		#Who owns the paid apps, PLAYER is shared across tablets, DEVICE is not.
 		#Allowed Values: PLAYER, DEVICE
 		appPurchaseScope = "PLAYER"
-		#Legacy startup fallback for the Smart Tablet. The server.features.blocks.diagnostic_tablet setting takes precedence.
-		enabled = false
 
 	#RCS Thruster propulsion
 	[common.rcs_thruster]
@@ -200,3 +204,57 @@
 	[common.flight_control]
 		#Easy Flight control integration. Allow control nodes without dedicated Flight Control blocks. A Creative Flight Control Computer on the sublevel also enables this. Its node always requires the physical block. Existing blocks synchronize with their nodes in either mode. The HUD node is always available.
 		easyFlightControlIntegration = false
+
+	#Dye Applicator
+	[common.dye_applicator]
+		#Allow the Dye Applicator on Flight Control thruster plumes. The server controls application; each client controls visibility. Disabled clients see the native plume. Saved presets are retained.
+		flightControl = true
+		#Allow the Dye Applicator on Propulsion Simulated thruster plumes. The server controls application; each client controls visibility. Disabled clients see the native plume. Saved presets are retained.
+		propulsionSimulated = true
+
+	#Ship Control Module autopilot tuning
+	[common.scm_autopilot]
+		#Ticks a yielding ship waits on a stopped right-of-way holder before it finds its own way around.
+		# Default: 60
+		# Range: 10 ~ 1200
+		scmTrafficStandoffTicks = 60
+		#Ticks a released ship keeps right-of-way while it clears a standoff.
+		# Default: 200
+		# Range: 20 ~ 2400
+		scmTrafficStandoffReleaseTicks = 200
+		#Distance in blocks to a head-on conflict at which both ships move to their own right to pass. 0 disables passing.
+		# Default: 32.0
+		# Range: 0.0 ~ 256.0
+		scmHeadOnPassingDistance = 32.0
+		#Highest climb in blocks a blocked aircraft searches for a clear cruising altitude. 0 disables climbing.
+		# Default: 64.0
+		# Range: 0.0 ~ 256.0
+		scmCruiseAltitudeMaxClimb = 64.0
+		#Largest change per tick of a vector engine's nozzle, as a share of its half angle.
+		# Default: 1.0
+		# Range: 0.01 ~ 1.0
+		scmVectorNozzleMaxStep = 1.0
+		#Share of the remaining nozzle error closed each tick. Lower values are smoother but slower.
+		# Default: 1.0
+		# Range: 0.05 ~ 1.0
+		scmVectorNozzleSmoothing = 1.0
+		#Share of the demand added each tick to the held level of redstone face controls such as hot air burners.
+		# Default: 0.02
+		# Range: 0.0 ~ 0.5
+		scmFaceIntegralRate = 0.02
+		#Immediate share of the demand applied on top of a redstone face control's held level.
+		# Default: 0.5
+		# Range: 0.0 ~ 2.0
+		scmFaceProportional = 0.5
+		#Fastest rate in degrees per second an SCM-driven bearing head moves toward its target.
+		# Default: 180.0
+		# Range: 5.0 ~ 720.0
+		scmBearingSlewDegreesPerSecond = 180.0
+		#Scale on the response delay assumed for easing nozzles and tilting bearing heads. Higher values steer more gently and stably. 0 removes the delay compensation.
+		# Default: 1.0
+		# Range: 0.0 ~ 5.0
+		scmSteeringLagScale = 1.0
+		#Share of its remaining tilt a vector bearing head closes each tick while the SCM steers it. Higher is faster; 1 is instant.
+		# Default: 0.6
+		# Range: 0.05 ~ 1.0
+		scmBearingTiltResponse = 0.6

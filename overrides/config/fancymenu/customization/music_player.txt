@@ -4,12 +4,12 @@ layout-meta {
   identifier = %fancymenu:universal_layout%
   render_custom_elements_behind_vanilla = false
   last_edited_time = 1793237960295
-  is_enabled = true
+  is_enabled = false
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:76d4613b-ef10-40ad-a9fb-144bc0a17f5a-1793237875765] = [groups:][instances:]
+  [loading_requirement_container_meta:487bcce3-d656-4072-b45c-25cc564a2b73-1796696662267] = [groups:][instances:]
 }
 
 menu_background {

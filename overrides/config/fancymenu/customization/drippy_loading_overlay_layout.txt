@@ -3,13 +3,13 @@ type = fancymenu_layout
 layout-meta {
   identifier = drippy_loading_overlay
   render_custom_elements_behind_vanilla = false
-  last_edited_time = 1793327105731
+  last_edited_time = 1796697501343
   is_enabled = true
   randommode = false
   randomgroup = 1
   randomonlyfirsttime = false
   layout_index = 0
-  [loading_requirement_container_meta:f994a27b-5f40-4120-ab52-e928801ec461-1793326824834] = [groups:][instances:]
+  [loading_requirement_container_meta:101eb9bf-6a37-420a-ac11-ff5c46bda93f-1796697167698] = [groups:][instances:]
 }
 
 menu_background {
@@ -336,7 +336,7 @@ scroll_list_customization {
   show_scroll_list_header_footer_preview_in_editor = false
   repeat_scroll_list_header_texture = false
   repeat_scroll_list_footer_texture = false
-  show_screen_background_overlay_on_custom_background = false
+  show_screen_background_overlay_on_custom_background = true
   apply_vanilla_background_blur = false
 }
 

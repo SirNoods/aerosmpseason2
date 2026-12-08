@@ -59,3 +59,18 @@
 	# Default: 0.9
 	# Range: 0.0 ~ 100.0
 	energyDashSpeed = 0.9
+
+#.
+#Capture Box interaction and crushing loot settings.
+[captureBox]
+	#.
+	#.
+	#Allow filled Capture Boxes to change ordinary spawner types, leaving an empty box.
+	#Only the entity type is transferred; individual entity data is not copied.
+	allowSpawnerInsertion = false
+	#.
+	#Independent entity loot table rolls when crushing a filled Capture Box.
+	#This rolls the table repeatedly, rather than multiplying a single result.
+	# Default: 3
+	# Range: > 1
+	lootRolls = 3

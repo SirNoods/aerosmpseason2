@@ -1,0 +1,24 @@
+[sound]
+	#Master volume for all horns (on top of the Blocks/Players sound sliders).
+	# Default: 1.0
+	# Range: 0.0 ~ 2.0
+	masterVolume = 1.0
+	#Maximum gain a single horn can reach, even point blank (protects ears near big horns).
+	# Default: 0.85
+	# Range: 0.05 ~ 1.0
+	gainHardCap = 0.85
+	#Maximum horns audible at once; the farthest are cut first.
+	# Default: 24
+	# Range: 1 ~ 128
+	maxInstances = 24
+
+[effects]
+	#Gentle camera shake near tier-4 horns.
+	cameraShake = true
+	# Default: 1.0
+	# Range: 0.0 ~ 3.0
+	cameraShakeIntensity = 1.0
+	#Multiplier for horn particles (0 disables).
+	# Default: 1.0
+	# Range: 0.0 ~ 4.0
+	particleDensity = 1.0

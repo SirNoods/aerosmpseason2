@@ -258,3 +258,7 @@
 		# Default: 0.6
 		# Range: 0.05 ~ 1.0
 		scmBearingTiltResponse = 0.6
+		#Minimum flight cruise clearance in blocks above the surveyed terrain, measured below the ship hull. Docking and final arrival retain their required heights.
+		# Default: 20.0
+		# Range: 0.0 ~ 256.0
+		scmMinimumCruiseHeight = 20.0

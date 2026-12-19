@@ -1,0 +1,148 @@
+#Global sound scaling.
+[sound]
+	#Multiplies every horn's maxDistance.
+	# Default: 1.0
+	# Range: 0.0 ~ 8.0
+	rangeMultiplier = 1.0
+	#Multiplies every horn's volume.
+	# Default: 1.0
+	# Range: 0.0 ~ 4.0
+	volumeMultiplier = 1.0
+
+#Tier 1 (light) horns.
+[tier1]
+	#Volume multiplier for this tier.
+	# Default: 1.0
+	# Range: 0.0 ~ 4.0
+	volume = 1.0
+	#maxDistance multiplier for this tier (each horn has its own base range).
+	# Default: 1.0
+	# Range: 0.0 ~ 8.0
+	maxDistance = 1.0
+
+	#World-effect radii in blocks; 0 disables.
+	[tier1.effects]
+		# Default: 6
+		# Range: 0 ~ 256
+		animalsLook = 6
+		# Default: 0
+		# Range: 0 ~ 256
+		animalsFlee = 0
+		# Default: 0
+		# Range: 0 ~ 256
+		wakeVillagers = 0
+		# Default: 0
+		# Range: 0 ~ 256
+		wakePlayers = 0
+
+#Tier 2 (medium) horns.
+[tier2]
+	#Volume multiplier for this tier.
+	# Default: 1.0
+	# Range: 0.0 ~ 4.0
+	volume = 1.0
+	#maxDistance multiplier for this tier (each horn has its own base range).
+	# Default: 1.0
+	# Range: 0.0 ~ 8.0
+	maxDistance = 1.0
+
+	#World-effect radii in blocks; 0 disables.
+	[tier2.effects]
+		# Default: 12
+		# Range: 0 ~ 256
+		animalsLook = 12
+		# Default: 8
+		# Range: 0 ~ 256
+		animalsFlee = 8
+		# Default: 6
+		# Range: 0 ~ 256
+		wakeVillagers = 6
+		# Default: 0
+		# Range: 0 ~ 256
+		wakePlayers = 0
+
+#Tier 3 (heavy) horns.
+[tier3]
+	#Volume multiplier for this tier.
+	# Default: 1.0
+	# Range: 0.0 ~ 4.0
+	volume = 1.0
+	#maxDistance multiplier for this tier (each horn has its own base range).
+	# Default: 1.0
+	# Range: 0.0 ~ 8.0
+	maxDistance = 1.0
+
+	#World-effect radii in blocks; 0 disables.
+	[tier3.effects]
+		# Default: 24
+		# Range: 0 ~ 256
+		animalsLook = 24
+		# Default: 16
+		# Range: 0 ~ 256
+		animalsFlee = 16
+		# Default: 16
+		# Range: 0 ~ 256
+		wakeVillagers = 16
+		# Default: 12
+		# Range: 0 ~ 256
+		wakePlayers = 12
+
+#Tier 4 (colossal) horns.
+[tier4]
+	#Volume multiplier for this tier.
+	# Default: 1.0
+	# Range: 0.0 ~ 4.0
+	volume = 1.0
+	#maxDistance multiplier for this tier (each horn has its own base range).
+	# Default: 1.0
+	# Range: 0.0 ~ 8.0
+	maxDistance = 1.0
+
+	#World-effect radii in blocks; 0 disables.
+	[tier4.effects]
+		# Default: 48
+		# Range: 0 ~ 256
+		animalsLook = 48
+		# Default: 32
+		# Range: 0 ~ 256
+		animalsFlee = 32
+		# Default: 32
+		# Range: 0 ~ 256
+		wakeVillagers = 32
+		# Default: 24
+		# Range: 0 ~ 256
+		wakePlayers = 24
+
+#Per-horn overrides.
+[overrides]
+	#Entries "<horn_id> key=value,key=value". Keys: maxDistance (blocks), volume, animalsLook, animalsFlee,
+	#wakeVillagers, wakePlayers. Example: "ship_foghorn maxDistance=300,wakePlayers=0". Overrides replace the
+	#horn's base value; the global multipliers still apply on top.
+	horns = []
+
+#World effects (PRD §4.6).
+[effects]
+	#Global toggle: horns can wake sleeping players.
+	wakePlayers = true
+	#While a horn keeps sounding, re-apply its effects at most this often.
+	# Default: 60
+	# Range: 1 ~ 1200
+	retriggerTicks = 60
+
+#Antispam (PRD §4.7).
+[antispam]
+	#Manual click cooldown per block or item.
+	# Default: 4
+	# Range: 0 ~ 200
+	clickCooldownTicks = 4
+	#Max tier-4 horns sounding at once within tier4Radius.
+	# Default: 8
+	# Range: 0 ~ 256
+	tier4MaxConcurrent = 8
+	# Default: 128
+	# Range: 0 ~ 4096
+	tier4Radius = 128
+	#Tiers (1-4) that cannot sound.
+	disabledTiers = []
+	#Horn ids that cannot sound, e.g. "create_horns:ship_foghorn" or "ship_foghorn".
+	disabledHorns = []

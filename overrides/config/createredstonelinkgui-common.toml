@@ -1,4 +1,6 @@
-#Maximum distance in blocks a redstone link can be moved
+#Maximum distance in blocks a redstone link can be moved.
+#Set to 0 to disable moving links entirely - the supported way to stop moves
+#inside regions protected by another mod, which cannot veto them.
 # Default: 24
-# Range: 1 ~ 256
+# Range: 0 ~ 256
 moveRange = 24

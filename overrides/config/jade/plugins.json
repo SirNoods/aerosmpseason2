@@ -85,6 +85,9 @@
   "create_mob_spawners": {
     "spawner_progress": true
   },
+  "create_aeronautics_throwable_rope_connector": {
+    "mounted_launcher": true
+  },
   "createthrusters": {
     "smart_battery_energy": true,
     "thruster_resources": true

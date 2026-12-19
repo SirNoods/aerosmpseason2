@@ -1,0 +1,15 @@
+#Server settings for LuaJ HTTP and WebSocket APIs. Native CC:Tweaked uses its own server configuration.
+[lua]
+
+	[lua.network]
+		#Allow HTTP/HTTPS and WS/WSS connections to localhost, loopback and private LAN addresses.
+		#Disabled by default. Applies to all LuaJ nodes on this server.
+		allowLocalConnections = false
+		#Maximum bytes in an HTTP request body or response body. Default: 256 KiB.
+		# Default: 262144
+		# Range: 1024 ~ 16777216
+		httpMaxTransferBytes = 262144
+		#Maximum bytes in one incoming or outgoing WebSocket message, including all fragments. Default: 256 KiB.
+		# Default: 262144
+		# Range: 1024 ~ 16777216
+		websocketMaxMessageBytes = 262144

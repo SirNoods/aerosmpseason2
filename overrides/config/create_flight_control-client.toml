@@ -1,0 +1,21 @@
+[vaporConeVolume]
+	#Maximum density samples along a ray. Distance and screen coverage reduce this automatically.
+	# Default: 48
+	# Range: 16 ~ 80
+	raySteps = 48
+	#Maximum visible cones submitted per frame, nearest first.
+	# Default: 8
+	# Range: 1 ~ 16
+	maxVolumes = 8
+	#Density multiplier inside the condensation cone.
+	# Default: 1.0
+	# Range: 0.2 ~ 2.0
+	density = 1.0
+	#Opacity multiplier for the condensation volume.
+	# Default: 1.0
+	# Range: 0.35 ~ 1.35
+	opacity = 1.0
+	#Strength of turbulence inside the volume and during breakup.
+	# Default: 0.65
+	# Range: 0.0 ~ 1.0
+	detail = 0.65

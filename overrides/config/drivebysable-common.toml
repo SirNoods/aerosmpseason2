@@ -8,6 +8,12 @@ shouldConsumeCables = true
 #Creative mode players can always remove connections with the Cable.
 #The Cable Cutter is unaffected by this option.
 allowCableDisconnect = false
+#How many Cables a Backup Drive's cable slot can hold.
+#A save needs one Cable per connection to load, so this is also the most
+#connections a single drive can load in survival.
+# Default: 1024
+# Range: 64 ~ 65536
+backupDriveCableCapacity = 1024
 
 #How far connections may reach and how many of them may exist.
 #Raising these costs more memory and may affect loading times.

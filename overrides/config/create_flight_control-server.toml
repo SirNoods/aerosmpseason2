@@ -1,55 +1,122 @@
 [sonicBoomTrigger]
 	#Master switch for all sonic boom effects.
 	enabled = true
-	#Minimum ticks between sonic booms for the same structure.
+	#Minimum ticks between booms for the same structure, even if the cloud fades early.
 	# Default: 40
 	# Range: 0 ~ 12000
 	cooldownTicks = 40
 
 [sonicBoomCloud]
-	#Cone mouth radius multiplier based on the structure's largest bounding-box dimension.
-	# Default: 0.26
-	# Range: 0.01 ~ 10.0
-	meshRadiusScale = 0.26
-	#Cone length multiplier based on the cloud radius.
-	# Default: 0.78
-	# Range: 0.1 ~ 10.0
-	meshLengthScale = 0.78
 	#Global sonic boom cloud size multiplier.
 	# Default: 1.0
 	# Range: 0.1 ~ 20.0
 	meshSizeMultiplier = 1.0
+	#Enable the transonic condensation effect.
+	enabled = true
+	#Mouth radius as a fraction of the projected cross-section radius.
+	# Default: 0.72
+	# Range: 0.01 ~ 10.0
+	projectedRadiusScale = 0.72
+	#Scale the cone length derived from its radius and projected fore-aft depth.
+	# Default: 1.0
+	# Range: 0.1 ~ 10.0
+	projectedLengthScale = 1.0
 	#Minimum cone mouth radius.
-	# Default: 2.5
+	# Default: 0.65
 	# Range: 0.25 ~ 256.0
-	meshMinRadius = 2.5
-	#Maximum cone mouth radius.
-	# Default: 14.0
-	# Range: 1.0 ~ 512.0
-	meshMaxRadius = 14.0
-	#How long the cloud follows the structure.
-	# Default: 80
-	# Range: 1 ~ 1200
-	lifetimeTicks = 80
-	#Number of sides used by the client-rendered cone mesh. Lower values are cheaper.
-	# Default: 24
-	# Range: 8 ~ 64
-	meshSegments = 24
+	minRadius = 0.65
+	#Safety limit on the final cone mouth radius in blocks.
+	# Default: 512.0
+	# Range: 1.0 ~ 2048.0
+	maxRadius = 512.0
+	#Cone mouth scale applied in addition to projectedRadiusScale.
+	# Default: 1.82
+	# Range: 0.25 ~ 3.0
+	coneMouthScale = 1.82
+	#Cone length scale applied in addition to projectedLengthScale.
+	# Default: 1.1
+	# Range: 0.25 ~ 3.0
+	coneAxialScale = 1.1
+	#Fraction of intensity affected by biome precipitation and rain.
+	# Default: 0.3
+	# Range: 0.0 ~ 1.0
+	humidityInfluence = 0.3
+	#Fraction of intensity that can be lost at high altitude.
+	# Default: 0.24
+	# Range: 0.0 ~ 0.8
+	altitudeInfluence = 0.24
+	#Time for the three condensation waves to join into a complete cone.
+	# Default: 12
+	# Range: 2 ~ 60
+	condensationTicks = 12
+	#Minimum duration of a boom, including condensation and dissipation.
+	# Default: 60
+	# Range: 5 ~ 200
+	minLifetimeTicks = 60
+	#Maximum duration of a boom, including condensation and dissipation.
+	# Default: 100
+	# Range: 5 ~ 200
+	maxLifetimeTicks = 100
+	#Duration of the natural breakup at the end of a cone's life.
+	# Default: 20
+	# Range: 2 ~ 80
+	dissolveTicks = 20
+	#Breakup time if the airframe slows below 95.5 percent of its boom threshold.
+	# Default: 10
+	# Range: 2 ~ 80
+	earlyDissolveTicks = 10
+	#Minimum pause after the previous cone has faded.
+	# Default: 30
+	# Range: 2 ~ 1200
+	rearmTicks = 30
 
 [sonicBoomSound]
-	#Base sound volume.
-	# Default: 6.0
-	# Range: 0.0 ~ 64.0
-	baseVolume = 6.0
-	#Extra volume added per block of largest structure dimension.
-	# Default: 0.04
-	# Range: 0.0 ~ 4.0
-	volumePerBlock = 0.04
-	#Maximum sound volume.
-	# Default: 10.0
-	# Range: 0.1 ~ 64.0
-	maxVolume = 10.0
 	#Global sonic boom sound volume multiplier.
 	# Default: 1.5
 	# Range: 0.0 ~ 20.0
 	volumeMultiplier = 1.5
+
+[flightControllers]
+	#Require rotational power and Create stress capacity for flight controllers.
+	#Individual worlds can also disable this requirement with the createfcRequiresStress gamerule.
+	requireStress = true
+
+[pocketSized]
+	#Keep the configured maximum thrust of FCC-controlled Smart Vector Thrusters on bodies shrunk by Pocket Sized.
+	keepOriginalMaximumThrust = false
+
+[smartVectorThrusters]
+	#Maximum thrust of one engine before its per-block limit, in pN. A 2x2 assembly doubles the sum of its members' thrust.
+	# Default: 6000
+	# Range: 1 ~ 16777216
+	fuelStandard = 6000
+	#Maximum thrust of one engine before its per-block limit, in pN. A 2x2 assembly doubles the sum of its members' thrust.
+	# Default: 2000
+	# Range: 1 ~ 16777216
+	fuelSmall = 2000
+	#Maximum thrust of one engine before its per-block limit, in pN. A 2x2 assembly doubles the sum of its members' thrust.
+	# Default: 6000
+	# Range: 1 ~ 16777216
+	ionStandard = 6000
+	#Maximum thrust of one engine before its per-block limit, in pN. A 2x2 assembly doubles the sum of its members' thrust.
+	# Default: 2000
+	# Range: 1 ~ 16777216
+	ionSmall = 2000
+	#Maximum thrust of one engine before its per-block limit, in pN. A 2x2 assembly doubles the sum of its members' thrust.
+	# Default: 6000
+	# Range: 1 ~ 16777216
+	creativeStandard = 6000
+	#Maximum thrust of one engine before its per-block limit, in pN. A 2x2 assembly doubles the sum of its members' thrust.
+	# Default: 2000
+	# Range: 1 ~ 16777216
+	creativeSmall = 2000
+
+[locator]
+	#Allow Spatial Locators to select and record other players and broadcast their coordinates.
+	#Turning this off pauses broadcasts from existing player records.
+	allowPlayerTracking = false
+
+[integratedSail]
+	#Use Sable's dimension air pressure for Integrated Sail forces and flight control predictions.
+	#When disabled, Integrated Sails use their built-in altitude density curve.
+	useSablePressure = false

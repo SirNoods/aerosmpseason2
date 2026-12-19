@@ -35133,6 +35133,14 @@
     "maxWaterDepth": 71,
     "implosionChance": 0.31137055
   },
+  "create_aero_radar:mechanical_pitch_controller": {
+    "maxWaterDepth": 46,
+    "implosionChance": 0.50122136
+  },
+  "create_aero_radar:mechanical_yaw_controller": {
+    "maxWaterDepth": 46,
+    "implosionChance": 0.50122136
+  },
   "create_aeronautics_automated_logistics:advanced_transponder": {
     "maxWaterDepth": 64,
     "implosionChance": 0.39013878
@@ -35156,22 +35164,6 @@
   "create_aeronautics_automated_logistics:train_station": {
     "maxWaterDepth": 82,
     "implosionChance": 0.27459225
-  },
-  "create_aeronautics_placeable_wheels:large_tire": {
-    "maxWaterDepth": 32,
-    "implosionChance": 0.5875
-  },
-  "create_aeronautics_placeable_wheels:monstrous_tire": {
-    "maxWaterDepth": 32,
-    "implosionChance": 0.5875
-  },
-  "create_aeronautics_placeable_wheels:small_tire": {
-    "maxWaterDepth": 32,
-    "implosionChance": 0.5875
-  },
-  "create_aeronautics_placeable_wheels:tire": {
-    "maxWaterDepth": 32,
-    "implosionChance": 0.5875
   },
   "create_aeronautics_throwable_rope_connector:mounted_rope_launcher": {
     "maxWaterDepth": 80,
@@ -38317,6 +38309,10 @@
     "maxWaterDepth": 59,
     "implosionChance": 0.39013878
   },
+  "create_flight_control:brass_accumulator": {
+    "maxWaterDepth": 77,
+    "implosionChance": 0.30540898
+  },
   "create_flight_control:copycat_integrated_sail_i": {
     "maxWaterDepth": 29,
     "implosionChance": 0.4806853
@@ -38481,6 +38477,54 @@
     "maxWaterDepth": 40,
     "implosionChance": 0.39013878
   },
+  "create_horns:airship_tyfon": {
+    "maxWaterDepth": 85,
+    "implosionChance": 0.25540897
+  },
+  "create_horns:bike_bell": {
+    "maxWaterDepth": 73,
+    "implosionChance": 0.330409
+  },
+  "create_horns:brass_bugle": {
+    "maxWaterDepth": 73,
+    "implosionChance": 0.330409
+  },
+  "create_horns:bulb_horn": {
+    "maxWaterDepth": 73,
+    "implosionChance": 0.330409
+  },
+  "create_horns:car_dual_horn": {
+    "maxWaterDepth": 73,
+    "implosionChance": 0.330409
+  },
+  "create_horns:diesel_train_horn": {
+    "maxWaterDepth": 85,
+    "implosionChance": 0.25540897
+  },
+  "create_horns:klaxon_horn": {
+    "maxWaterDepth": 73,
+    "implosionChance": 0.330409
+  },
+  "create_horns:scooter_beep": {
+    "maxWaterDepth": 73,
+    "implosionChance": 0.330409
+  },
+  "create_horns:ship_foghorn": {
+    "maxWaterDepth": 85,
+    "implosionChance": 0.25540897
+  },
+  "create_horns:steam_chime_whistle": {
+    "maxWaterDepth": 85,
+    "implosionChance": 0.25540897
+  },
+  "create_horns:submarine_klaxon": {
+    "maxWaterDepth": 85,
+    "implosionChance": 0.25540897
+  },
+  "create_horns:truck_airhorn": {
+    "maxWaterDepth": 85,
+    "implosionChance": 0.25540897
+  },
   "create_hypertube:hypertube": {
     "maxWaterDepth": 76,
     "implosionChance": 0.31021047
@@ -38607,10 +38651,6 @@
   },
   "create_sa:brass_cube": {
     "maxWaterDepth": 76,
-    "implosionChance": 0.31021047
-  },
-  "create_sa:propeller_render_prop": {
-    "maxWaterDepth": 30,
     "implosionChance": 0.31021047
   },
   "create_smart_diesel_generator:smart_diesel_engine": {
@@ -55356,6 +55396,34 @@
   "offroadstepup:lateral_wheel_mount": {
     "maxWaterDepth": 68,
     "implosionChance": 0.330409
+  },
+  "pivotal:bearing_plate": {
+    "maxWaterDepth": 82,
+    "implosionChance": 0.27459225
+  },
+  "pivotal:hinge_plate": {
+    "maxWaterDepth": 82,
+    "implosionChance": 0.27459225
+  },
+  "pivotal:servo_bearing": {
+    "maxWaterDepth": 82,
+    "implosionChance": 0.27459225
+  },
+  "pivotal:servo_hinge": {
+    "maxWaterDepth": 82,
+    "implosionChance": 0.27459225
+  },
+  "pivotal:spring_bearing": {
+    "maxWaterDepth": 82,
+    "implosionChance": 0.27459225
+  },
+  "pivotal:spring_hinge": {
+    "maxWaterDepth": 82,
+    "implosionChance": 0.27459225
+  },
+  "pivotal:wheel_mount": {
+    "maxWaterDepth": 53,
+    "implosionChance": 0.27459225
   },
   "railways:big_buffer": {
     "maxWaterDepth": 85,

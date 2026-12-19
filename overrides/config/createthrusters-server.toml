@@ -28,6 +28,10 @@
 	# Default: 64
 	# Range: 1 ~ 64
 	physicsGantryBeltWheelMaxDistance = 64
+	#Use the new ACC and Smart Tablet models and enable crafting and listing Network Linkers and Cassettes. Synced to all players. Smart container tablets keep their original model; existing legacy linkers remain functional.
+	newAdvancedControllerModel = true
+	#Require an active Ender Link in the ACC compute cluster to form Smart Storage networks, including within the same world. Does not change SCM logistics or docking transfers.
+	smartStorageRequiresEnderLink = true
 
 	#Server-owned content availability. Clients use these values while connected.
 	[server.features]
@@ -377,6 +381,10 @@
 		# Default: 90.0
 		# Range: 20.01 ~ 1000.0
 		temperatureFeReferenceTemperature = 90.0
+		#Passive FE consumed per tick per installed Ender Link. Charged once per physical compute cluster, shared by its ACCs. Zero disables the energy cost.
+		# Default: 500
+		# Range: 0 ~ 1000000000
+		enderLinkFePerTick = 500
 
 		#Cooling performance multipliers. Zero disables the respective contribution; geometry, flow and RPM still scale it.
 		[server.compute_module.cooling]
@@ -484,6 +492,10 @@
 	[server.world_hologram_projector]
 		#Obfuscate Ores: replace ores below each column's surface with stone or deepslate before sending hologram data to clients.
 		obfuscateOres = true
+		#Maximum side length in chunks for World Hologram Projector scans. 9 means 9x9 chunks.
+		# Default: 9
+		# Range: 1 ~ 31
+		maxChunkRange = 9
 
 	#Thruster multiblock settings
 	[server.thrusters]

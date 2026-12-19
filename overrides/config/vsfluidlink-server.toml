@@ -1,5 +1,5 @@
 [general]
-	#Maximum distance between connected blocks before the link breaks.
+	#Maximum distance in blocks when manually linking two connectors.
 	# Default: 10.0
 	# Range: 1.0 ~ 300.0
 	maxLinkDistance = 10.0
@@ -38,6 +38,11 @@
 	# Default: 90.0
 	# Range: 0.0 ~ 180.0
 	magnetChainDisconnectionAngle = 90.0
+	#Maximum distance in blocks between connected blocks before the link breaks.
+	#Should be greater than or equal to maxLinkDistance to avoid immediate disconnection after linking.
+	# Default: 10.0
+	# Range: 1.0 ~ 300.0
+	linkDisconnectionDistance = 10.0
 
 [buffers]
 	#Fluid capacity per normal or magnet hose connector, in mB. Restart the world after changing.

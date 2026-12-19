@@ -411,7 +411,7 @@
 			id: "475E9AEFA28B8DFA"
 			tasks: [{
 				id: "79BCA8A3C8102B3C"
-				item: { count: 1, id: "create_flight_control:calculator" }
+				item: { count: 1, id: "create_flight_control:locator" }
 				type: "item"
 			}]
 			x: 1.5d

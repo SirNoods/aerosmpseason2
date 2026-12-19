@@ -39,6 +39,10 @@
 	#World Hologram Projector Resolution. FULL keeps original textured models. HIGH simplifies small projected blocks. MEDIUM always averages eligible solid faces; LOW also groups their colors, including nearby and layered terrain such as grass. Glass, thin blocks and block entity partials retain their models. Distant surfaces simplify further. Changes apply to active holograms.
 	#Allowed Values: FULL, HIGH, MEDIUM, LOW
 	worldHologramProjectorResolution = "FULL"
+	#Terrain distance in chunks for camera feeds. Remote feeds stream terrain already loaded around the camera. Higher values use more bandwidth and rendering time. Changes apply to active feeds.
+	# Default: 6
+	# Range: 2 ~ 8
+	cameraFeedRenderDistance = 6
 
 	#Seasonal visual effects
 	[client.seasonal]

@@ -2567,3 +2567,4 @@ supplementaries:galleon/sail02
 supplementaries:galleon/sail03
 supplementaries:galleon/sail04
 supplementaries:road_sign
+synaxis:flap_state_test
